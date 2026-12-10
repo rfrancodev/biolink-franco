@@ -93,6 +93,10 @@ wrangler secret put ADMIN_PASSWORD
 
 > ✅ Deploy pronto: o KV já está vinculado em `wrangler.toml` e a aplicação roda em [bio.francorafael.com](https://bio.francorafael.com).
 
+### Deploy automático (Workers Builds)
+
+O worker está conectado ao repositório via Workers Builds (branch `main`): cada push na `main` dispara `npm run build` + `npx wrangler deploy` sozinho. O deploy manual (`npm run deploy`) continua funcionando quando precisar publicar na hora.
+
 ---
 
 ## 🧩 Como adaptar para o SEU perfil
