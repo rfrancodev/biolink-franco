@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
-  BadgeCheck,
   Folder,
   Globe,
   Mail,
+  MessageCircle,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -20,6 +20,7 @@ const CARD_ICONS: Record<string, LucideIcon> = {
   folder: Folder,
   sparkles: Sparkles,
   mail: Mail,
+  "message-circle": MessageCircle,
 };
 
 const AVATAR_ASSETS = import.meta.glob<string>(
@@ -116,9 +117,14 @@ export default function PublicBiolink({ data }: PublicBiolinkProps) {
       rel="noopener noreferrer"
       aria-label={social.label}
       title={social.label}
-      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-cyber-border bg-cyber-surface text-cyber-muted transition-colors duration-200 hover:border-cyber-neon/40 hover:text-cyber-neon focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-neon/60"
+      className="group flex w-14 cursor-pointer flex-col items-center gap-1.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-neon/60"
     >
-      <BrandIcon platform={social.platform} className="h-5 w-5" />
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cyber-border bg-cyber-surface text-cyber-muted transition-colors duration-200 group-hover:border-cyber-neon/40 group-hover:text-cyber-neon">
+        <BrandIcon platform={social.platform} className="h-5 w-5" />
+      </span>
+      <span className="text-[10px] font-medium text-cyber-muted transition-colors duration-200 group-hover:text-cyber-neon">
+        {social.label}
+      </span>
     </a>
   );
 
@@ -178,12 +184,10 @@ export default function PublicBiolink({ data }: PublicBiolinkProps) {
     <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col items-center px-6 py-10">
       <header className="flex flex-col items-center text-center">
         <Avatar src={resolveAvatarUrl(profile.avatarUrl)} name={profile.name} />
-        <h1 className="mt-5 flex items-center gap-1.5 text-xl font-bold tracking-tight text-white">
-          <span>{profile.handle}</span>
-          {profile.verifiedBadge ? (
-            <BadgeCheck className="h-5 w-5 shrink-0 text-cyber-electric" aria-label="Verificado" />
-          ) : null}
+        <h1 className="mt-5 text-xl font-bold tracking-tight text-white">
+          {profile.name}
         </h1>
+        <p className="mt-0.5 text-sm text-cyber-muted">{profile.handle}</p>
         <p className="mt-1 text-sm font-medium text-cyber-role">{profile.role}</p>
         <p className="mt-3 max-w-xs text-sm leading-relaxed text-cyber-muted">{profile.bio}</p>
       </header>
